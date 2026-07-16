@@ -25,9 +25,11 @@ app.post('/usuarios', async (req, res) => {
                 console.log(erro)
                 return res.status(500).json({
                     mensagem: 'Erro ao cadastrar usuário',
+              
                 });
             }
             res.json({
+               
                 mensagem: 'Usuário cadastrado com sucesso',
             });
         }
