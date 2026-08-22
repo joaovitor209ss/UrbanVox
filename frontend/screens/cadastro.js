@@ -1,5 +1,5 @@
 import { useState } from 'react';
-
+import { ImageBackground } from 'react-native';
 import{ View, Text, TextInput, TouchableOpacity, 
     StyleSheet, Alert } from 'react-native';
 
@@ -10,8 +10,21 @@ export default function Cadastro({navigation}) {
     const [senha, setSenha] = useState('');
 
     async function cadastrarUsuario() {
-        try {
-            const resposta = 
+          if (!nome || !email || !senha) {
+        Alert.alert('Preencha todos os campos');
+        return;
+    }
+          if (!email.includes('@')) {
+        Alert.alert('Digite um email válido');
+        return;
+    }
+          if (senha.length < 6) {
+        Alert.alert('A senha deve ter pelo menos 6 caracteres!');
+        return;
+    }
+
+    try {
+        const resposta =
             await fetch('http://192.168.0.109:3000/usuarios', {
                 method: 'POST',
                 headers: {
@@ -19,20 +32,20 @@ export default function Cadastro({navigation}) {
                 },
                 body: JSON.stringify({ nome, email, senha }),
             });
-            
-            const dados = await resposta.json();
 
-            Alert.alert(dados.mensagem);
-            if (dados.mensagem === 'Usuário cadastrado com sucesso') {
-               setNome('');
-               setEmail('');
-               setSenha('');
+        const dados = await resposta.json();
 
-               navigation.navigate('login');
-            }
+        Alert.alert(dados.mensagem);
+
+        if (dados.mensagem === 'Usuário cadastrado com sucesso') {
+            setNome('');
+            setEmail('');
+            setSenha('');
+
+            navigation.navigate('login');
+        }
+
     } catch (erro) {
-                     navigation.navigate('Cadastro');
-        
         Alert.alert('Erro ao cadastrar usuário');
     }
 }
@@ -40,110 +53,130 @@ export default function Cadastro({navigation}) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#fff',
         alignItems: 'center',
     },
 
+    conteudo: {
+        flex: 1,
+        width: '100%',
+        alignItems: 'center',
+        paddingTop: 110,
+    },
+
     titulo: {
-        fontSize: 42,
-        marginTop: 120,
-        marginBottom: 50,
-        color: '#000',
+        fontSize: 38,
+        fontWeight: 'bold',
+        marginTop: 80,
+        marginBottom: 45,
+        color: '#FFFFFF',
     },
 
     input: {
         width: '80%',
+        backgroundColor: 'rgba(255, 255, 255, 0.12)',
         borderBottomWidth: 1,
-        borderBottomColor: '#bbb',
-        marginBottom: 20,
-        paddingVertical: 17,
+        borderBottomColor: 'rgba(255, 255, 255, 0.6)',
+        marginBottom: 18,
+        paddingHorizontal: 15,
+        paddingVertical: 15,
+        borderRadius: 8,
         fontSize: 15,
+        color: '#FFFFFF',
     },
 
     botao: {
         width: '80%',
         backgroundColor: '#5F78E8',
-        padding: 15,
-        borderRadius: 6,
-        marginTop: 40,
+        padding: 16,
+        borderRadius: 8,
+        marginTop: 25,
+        elevation: 4,
     },
 
     textoBotao: {
-        color: '#fff',
+        color: '#FFFFFF',
         textAlign: 'center',
         fontWeight: 'bold',
+        fontSize: 16,
     },
 
     ou: {
         marginVertical: 18,
-        color: '#555',
+        color: '#FFFFFF',
+        fontSize: 14,
     },
 
     google: {
         width: '80%',
-        backgroundColor: '#F2F2F2',
-        padding: 15,
-        borderRadius: 6,
+        backgroundColor: '#FFFFFF',
+        padding: 16,
+        borderRadius: 8,
+        elevation: 3,
     },
 
     textoGoogle: {
         textAlign: 'center',
-        color: '#333',
+        color: '#222222',
+        fontWeight: '600',
+        fontSize: 15,
     },
 });
 
-
-
 return (
-    <View style={styles.container}>
+    <ImageBackground
+        source={require('../assets/fundo.png')}
+        style={styles.container}
+    >
 
-        <Text style={styles.titulo}>Cadastre-se</Text>
+        <View style={styles.conteudo}>
 
+            <Text style={styles.titulo}>Cadastre-se</Text>
 
-        <TextInput
-            style={styles.input}
-            placeholder="Digite seu nome"
-            placeholderTextColor="#999"
-            value={nome}
-            onChangeText={setNome}
-        />
+            <TextInput
+                style={styles.input}
+                placeholder="Digite seu nome"
+                placeholderTextColor="#999"
+                value={nome}
+                onChangeText={setNome}
+            />
 
-        <TextInput
-            style={styles.input}
-            placeholder="Digite seu email"
-            placeholderTextColor="#999"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-        />
+            <TextInput
+                style={styles.input}
+                placeholder="Digite seu email"
+                placeholderTextColor="#999"
+                value={email}
+                onChangeText={setEmail}
+                keyboardType="email-address"
+            />
 
-        <TextInput
-            style={styles.input}
-            placeholder="Digite sua senha"
-            placeholderTextColor="#999"
-            value={senha}
-            onChangeText={setSenha}
-            secureTextEntry
-        />
+            <TextInput
+                style={styles.input}
+                placeholder="Digite sua senha"
+                placeholderTextColor="#999"
+                value={senha}
+                onChangeText={setSenha}
+                secureTextEntry
+            />
 
-        <TouchableOpacity
-            style={styles.botao}
-              onPress={() => {
-                cadastrarUsuario();
-              }}
-           
-        >
-            <Text style={styles.textoBotao}>Cadastrar</Text>
-        </TouchableOpacity>
+            <TouchableOpacity
+                style={styles.botao}
+                onPress={() => {
+                    cadastrarUsuario();
+                }}
+            >
+                <Text style={styles.textoBotao}>Cadastrar</Text>
+            </TouchableOpacity>
 
-        <Text style={styles.ou}>ou</Text>
+            <Text style={styles.ou}>ou</Text>
 
-        <TouchableOpacity style={styles.google}>
-            <Text style={styles.textoGoogle}>
-                G Entrar com o google
-            </Text>
-        </TouchableOpacity>
-    </View>
+            <TouchableOpacity style={styles.google}>
+                <Text style={styles.textoGoogle}>
+                    G Entrar com o google
+                </Text>
+            </TouchableOpacity>
+
+        </View>
+
+    </ImageBackground>
 );
-
 }

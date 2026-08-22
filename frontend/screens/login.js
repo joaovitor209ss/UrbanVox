@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import { ImageBackground } from 'react-native';
 
 import {View, Text, TextInput, TouchableOpacity,
     StyleSheet, Alert} from 'react-native';
@@ -26,7 +27,9 @@ export default function login({navigation}) {
             if(dados.sucesso){
                 Alert.alert('Sucesso', 'Login realizado com sucesso');
                 navigation.navigate('home');
-            }
+            }else {
+                Alert.alert('Erro', dados.mensagem);
+}
 
         }catch(error){
             Alert.alert('Erro', 'Falha ao fazer login');
@@ -34,102 +37,133 @@ export default function login({navigation}) {
         }
     }
 
-    return (
+return (
+    <ImageBackground
+        source={require('../assets/login.png')}
+        style={styles.container}
+    >
 
-       <View style={styles.container}>
+        <View style={styles.conteudo}>
 
-        <Text style={styles.titulo}>Bem-vindo novamente!</Text>
+            <Text style={styles.titulo}>
+                Bem-vindo novamente!
+            </Text>
 
-        <TextInput
-            style={styles.input}
-            placeholder="Digite seu email"
-            placeholderTextColor="#999"
-            value={email}
-            onChangeText={setEmail}
-        />
+            <TextInput
+                style={styles.input}
+                placeholder="Digite seu email"
+                placeholderTextColor="#D0D5E0"
+                value={email}
+                onChangeText={setEmail}
+            />
 
-        <TextInput
-            style={styles.input}
-            placeholder="Digite sua senha"
-            placeholderTextColor="#999"
-            value={senha}
-            onChangeText={setSenha}
-            secureTextEntry={true}
-        />
+            <TextInput
+                style={styles.input}
+                placeholder="Digite sua senha"
+                placeholderTextColor="#D0D5E0"
+                value={senha}
+                onChangeText={setSenha}
+                secureTextEntry={true}
+            />
 
-        <TouchableOpacity style={styles.esqueceu}>
-            <Text style={styles.textoEsqueceu}>esqueceu a senha?</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-            style={styles.button}
-            onPress={fazerLogin}
-        >
-            <Text style={styles.buttonText}>Entrar</Text>
-        </TouchableOpacity>
-
-        <View style={styles.rodape}>
-            <Text style={styles.textoRodape}>Ainda não possui conta? </Text>
+            <TouchableOpacity style={styles.esqueceu}>
+                <Text style={styles.textoEsqueceu}>
+                    Esqueceu a senha?
+                </Text>
+            </TouchableOpacity>
 
             <TouchableOpacity
-                onPress={() => navigation.navigate('Cadastro')}
+                style={styles.button}
+                onPress={fazerLogin}
             >
-                <Text style={styles.cadastro}>cadastre-se</Text>
+                <Text style={styles.buttonText}>
+                    Entrar
+                </Text>
             </TouchableOpacity>
+
+            <View style={styles.rodape}>
+
+                <Text style={styles.textoRodape}>
+                    Ainda não possui conta?
+                </Text>
+
+                <TouchableOpacity
+                    onPress={() => navigation.navigate('Cadastro')}
+                >
+                    <Text style={styles.cadastro}>
+                        Cadastre-se
+                    </Text>
+                </TouchableOpacity>
+
+            </View>
+
         </View>
 
-    </View>
-    )
+    </ImageBackground>
+);
 
 }
+
 const styles = StyleSheet.create({
-        container: {
+
+    container: {
         flex: 1,
-        backgroundColor: '#fff',
-        alignItems: 'center',
     },
 
+    conteudo: {
+        flex: 1,
+        width: '100%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingHorizontal: 30,
+    },
 
     titulo: {
-        fontSize: 28,
-        color: '#222',
-        marginTop: 110,
-        marginBottom: 70,
-        width: '80%',
-        fontWeight: '500',
+        fontSize: 32,
+        color: '#FFFFFF',
+        marginBottom: 50,
+        width: '90%',
+        fontWeight: 'bold',
+        textAlign: 'center',
     },
 
     input: {
         width: '80%',
+        backgroundColor: 'rgba(255, 255, 255, 0.12)',
         borderBottomWidth: 1,
-        borderBottomColor: '#bbb',
-        paddingVertical: 8,
-        marginBottom: 20,
+        borderBottomColor: 'rgba(255, 255, 255, 0.6)',
+        paddingHorizontal: 15,
+        paddingVertical: 15,
+        marginBottom: 18,
         fontSize: 15,
+        color: '#FFFFFF',
+        borderRadius: 8,
     },
 
     esqueceu: {
         width: '80%',
         alignItems: 'flex-end',
-        marginBottom: 70,
+        marginBottom: 35,
     },
 
     textoEsqueceu: {
-        fontSize: 11,
-        color: '#444',
+        fontSize: 12,
+        color: '#E1E5EE',
     },
 
     button: {
-        width: '55%',
+        width: '80%',
         backgroundColor: '#5F78E8',
-        padding: 15,
-        borderRadius: 6,
+        padding: 16,
+        borderRadius: 8,
+        elevation: 4,
     },
 
     buttonText: {
-        color: '#fff',
+        color: '#FFFFFF',
         textAlign: 'center',
         fontWeight: 'bold',
+        fontSize: 16,
     },
 
     rodape: {
@@ -141,13 +175,13 @@ const styles = StyleSheet.create({
 
     textoRodape: {
         fontSize: 12,
-        color: '#444',
+        color: '#FFFFFF',
     },
 
     cadastro: {
         fontSize: 12,
-        color: '#8E97F7',
+        color: '#AEB9FF',
+        fontWeight: 'bold',
     },
 
-    
 });

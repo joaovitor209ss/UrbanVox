@@ -1,59 +1,65 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-
+import { ImageBackground } from 'react-native';
 export default function intro({ navigation }) {
-    return (
-     <View style={styles.container}>
+return (
 
-
-    <Text style={styles.titulo}>Bem-vindo!</Text>
-
-    <Text style={styles.subtitulo}>
-        Ajude a identificar problemas urbanos e acompanhe as soluções da sua cidade.
-    </Text>
-
-    <TouchableOpacity
-        style={styles.botao}
-        onPress={() => navigation.navigate('login')}
+    <ImageBackground
+        source={require('../assets/fundo.png')}
+        style={styles.container}
     >
-        <Text style={styles.textoBotao}>Entrar</Text>
-    </TouchableOpacity>
 
-    <TouchableOpacity
-        style={styles.botaoSecundario}
-        onPress={() => navigation.navigate('Cadastro')}
-    >
-        <Text style={styles.textoBotaoSecundario}>Cadastre-se</Text>
-    </TouchableOpacity>
+        <View style={styles.conteudo}>
 
-   </View>
-    );
+            <Text style={styles.titulo}>Bem-vindo!</Text>
+
+            <Text style={styles.subtitulo}>
+                Ajude a identificar problemas urbanos e acompanhe as soluções da sua cidade.
+            </Text>
+
+            <TouchableOpacity
+                style={styles.botao}
+                onPress={() => navigation.navigate('login')}
+            >
+                <Text style={styles.textoBotao}>Entrar</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+                style={styles.botaoSecundario}
+                onPress={() => navigation.navigate('Cadastro')}
+            >
+                <Text style={styles.textoBotaoSecundario}>Cadastre-se</Text>
+            </TouchableOpacity>
+
+        </View>
+
+    </ImageBackground>
+);
 }
 
 const styles = StyleSheet.create({
- 
+
     container: {
         flex: 1,
-        backgroundColor: '#F5F7FB',
+    },
+
+    conteudo: {
+        flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 30,
     },
 
-    emoji: {
-        fontSize: 70,
-        marginBottom: 20,
-    },
-
     titulo: {
-        fontSize: 38,
+        fontSize: 42,
         fontWeight: 'bold',
-        color: '#222',
+        color: '#FFFFFF',
+        marginBottom: 15,
     },
 
     subtitulo: {
-        marginTop: 15,
-        marginBottom: 60,
-        color: '#666',
+        marginTop: 5,
+        marginBottom: 55,
+        color: '#E1E5EE',
         fontSize: 17,
         textAlign: 'center',
         lineHeight: 25,
@@ -70,7 +76,7 @@ const styles = StyleSheet.create({
     },
 
     textoBotao: {
-        color: '#FFF',
+        color: '#FFFFFF',
         fontSize: 17,
         fontWeight: 'bold',
     },
@@ -80,13 +86,15 @@ const styles = StyleSheet.create({
         paddingVertical: 16,
         borderRadius: 12,
         borderWidth: 2,
-        borderColor: '#5F78E8',
+        borderColor: '#FFFFFF',
         alignItems: 'center',
+        backgroundColor: 'rgba(255, 255, 255, 0.08)',
     },
 
     textoBotaoSecundario: {
-        color: '#5F78E8',
+        color: '#FFFFFF',
         fontSize: 17,
         fontWeight: 'bold',
     },
+
 });

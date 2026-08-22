@@ -65,17 +65,29 @@ app.post('/login', (req, res) => {
             });
         }
 
-        const usuario = resultado[0];
+    const usuario = resultado[0];
 
-        const senhaCorreta = await bcrypt.compare(senha, usuario.senha);
-
-        if(senhaCorreta){
-            return res.json({
-                sucesso: true,
-                mensagem: 'Login bem-sucedido',
-                data: usuario
+        if (!usuario) {
+            return res.status(401).json({
+            sucesso: false,
+               mensagem: 'Email ou senha incorretos'
             });
-        }
+       }
+
+    const senhaCorreta = await bcrypt.compare(senha, usuario.senha);
+
+       if (senhaCorreta) {
+           return res.json({
+           sucesso: true,
+           mensagem: 'Login bem-sucedido',
+           data: usuario
+    });
+}
+
+return res.status(401).json({
+    sucesso: false,
+    mensagem: 'Email ou senha incorretos'
+});
     });
 });
 
